@@ -1,0 +1,19 @@
+
+name: Daily Coding Reminder
+
+on:
+  schedule:
+    # Runs at 6:00 PM IST (12:30 PM UTC) every day
+    - cron: '30 12 * * *'
+  workflow_dispatch:
+
+jobs:
+  send-reminder:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Send Telegram Message
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.CHAT_ID }}
+        run: python3 reminder.py
